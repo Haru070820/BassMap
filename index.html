@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BassMap - 베이스 기타 스케일 학습 웹 앱. 지판 외우기, 건반 퀴즈, 청음 훈련으로 음감을 키우세요.">
+  <title>BassMap 🎸 베이스 기타 스케일 학습</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="app-header">
+      <h1>🎸 BassMap</h1>
+      <p>베이스 기타 스케일 마스터</p>
+    </header>
+
+    <!-- ====== Page 1: Fretboard ====== -->
+    <section id="page-fretboard" class="page-section">
+      <div class="section-title">
+        <span class="emoji">🎯</span> 지판 외우기
+      </div>
+
+      <!-- String Count Toggle -->
+      <div class="glass-card">
+        <div class="card-title"><span class="icon">🎸</span> 현 선택</div>
+        <div class="string-toggle">
+          <button class="string-toggle-btn" data-strings="4">4현</button>
+          <button class="string-toggle-btn" data-strings="5">5현</button>
+          <button class="string-toggle-btn" data-strings="6">6현</button>
+        </div>
+      </div>
+
+      <!-- Note Selection -->
+      <div class="glass-card">
+        <div class="card-title"><span class="icon">🎵</span> 음 선택</div>
+        <div id="fretboard-notes" class="note-btn-group">
+          <button class="note-btn" data-note="C">C</button>
+          <button class="note-btn sharp" data-note="C#">C#</button>
+          <button class="note-btn" data-note="D">D</button>
+          <button class="note-btn sharp" data-note="D#">D#</button>
+          <button class="note-btn" data-note="E">E</button>
+          <button class="note-btn" data-note="F">F</button>
+          <button class="note-btn sharp" data-note="F#">F#</button>
+          <button class="note-btn" data-note="G">G</button>
+          <button class="note-btn sharp" data-note="G#">G#</button>
+          <button class="note-btn" data-note="A">A</button>
+          <button class="note-btn sharp" data-note="A#">A#</button>
+          <button class="note-btn" data-note="B">B</button>
+        </div>
+      </div>
+
+      <!-- Fretboard Display -->
+      <div class="glass-card">
+        <div class="card-title"><span class="icon">🎹</span> 지판</div>
+        <div class="fretboard-container">
+          <div id="fretboard-svg-container"></div>
+        </div>
+        <div class="scroll-hint">← 스크롤하여 더 많은 프렛 보기 →</div>
+      </div>
+
+      <!-- Note Info -->
+      <div class="glass-card">
+        <div class="card-title"><span class="icon">📍</span> 포지션 정보</div>
+        <div id="fretboard-note-info" class="note-info">
+          <div class="ear-instruction">음을 선택하면 각 현별 프렛 위치가 표시됩니다</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== Page 2: Keyboard Quiz ====== -->
+    <section id="page-keyboard" class="page-section">
+      <div class="section-title">
+        <span class="emoji">🎹</span> 건반 퀴즈
+      </div>
+
+      <div class="glass-card">
+        <!-- Notation Switch -->
+        <div class="switch-container">
+          <span id="label-en" class="switch-label active">C D E</span>
+          <div id="notation-switch" class="switch-track">
+            <div class="switch-thumb"></div>
+          </div>
+          <span id="label-kr" class="switch-label">도 레 미</span>
+        </div>
+
+        <!-- Piano -->
+        <div class="piano-container">
+          <div id="piano-keyboard" class="piano-keyboard"></div>
+        </div>
+
+        <!-- Status -->
+        <div id="keyboard-status" class="quiz-status"></div>
+
+        <!-- Score -->
+        <div class="keyboard-score score-display">
+          <div class="score-item">
+            <div class="score-value current" id="keyboard-score">0</div>
+            <div class="score-label">정답</div>
+          </div>
+          <div class="score-item">
+            <div class="score-value" style="color:var(--text-secondary)" id="keyboard-total">0</div>
+            <div class="score-label">전체</div>
+          </div>
+        </div>
+
+        <!-- Answer Buttons -->
+        <div id="keyboard-answers" class="quiz-btn-group"></div>
+      </div>
+    </section>
+
+    <!-- ====== Page 3: Ear Training ====== -->
+    <section id="page-ear-training" class="page-section">
+      <div class="section-title">
+        <span class="emoji">👂</span> 청음 퀴즈
+      </div>
+
+      <div class="glass-card">
+        <!-- Life Bar -->
+        <div class="life-bar">
+          <span id="heart-0" class="life-heart">❤️</span>
+          <span id="heart-1" class="life-heart">❤️</span>
+          <span id="heart-2" class="life-heart">❤️</span>
+        </div>
+
+        <!-- Score Display -->
+        <div class="score-display">
+          <div class="score-item">
+            <div class="score-value current" id="ear-score">0</div>
+            <div class="score-label">점수</div>
+          </div>
+          <div class="score-item">
+            <div class="score-value best" id="ear-best-score">0</div>
+            <div class="score-label">최고</div>
+          </div>
+          <div class="score-item">
+            <div class="score-value wrong-count" id="ear-wrong">0</div>
+            <div class="score-label">오답</div>
+          </div>
+        </div>
+
+        <!-- Play Button -->
+        <div class="ear-instruction">음을 듣고 맞는 음을 선택하세요</div>
+        <button id="ear-play-btn" class="play-btn" aria-label="음 재생">🔊</button>
+
+        <!-- Status -->
+        <div id="ear-status" class="quiz-status"></div>
+
+        <!-- Answer Buttons -->
+        <div id="ear-answers" class="quiz-btn-group"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Game Over Overlay -->
+  <div id="game-over-overlay" class="game-over">
+    <div class="game-over-content">
+      <div class="game-over-title">게임 종료!</div>
+      <div class="game-over-subtitle">3회 오답으로 게임이 종료되었습니다</div>
+      <div class="game-over-score" id="go-final-score">0</div>
+      <div class="game-over-subtitle">점</div>
+      <div class="game-over-best" id="go-best-score"></div>
+      <button id="ear-restart-btn" class="btn btn-primary">다시 도전하기 🔄</button>
+    </div>
+  </div>
+
+  <!-- Bottom Tab Navigation -->
+  <nav class="tab-nav">
+    <div class="tab-nav-inner">
+      <button class="tab-btn" data-tab="fretboard" id="tab-fretboard">
+        <span class="tab-icon">🎯</span>
+        <span class="tab-label">지판 외우기</span>
+      </button>
+      <button class="tab-btn" data-tab="keyboard" id="tab-keyboard">
+        <span class="tab-icon">🎹</span>
+        <span class="tab-label">건반 퀴즈</span>
+      </button>
+      <button class="tab-btn" data-tab="ear-training" id="tab-ear-training">
+        <span class="tab-icon">👂</span>
+        <span class="tab-label">청음 퀴즈</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Scripts -->
+  <script src="js/app.js"></script>
+  <script src="js/fretboard.js"></script>
+  <script src="js/keyboard.js"></script>
+  <script src="js/ear-training.js"></script>
+</body>
+</html>
